@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>Gym Management System</h1>
+            <h2>Login to your account</h2>
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+                <label for="userId">User ID</label>
+                <input type="text" id="userId" placeholder="Enter your ID"><br>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password"><br>
+
+                <label for="role">Select Role</label>
+
+                <select id="role">
+                    <option value="">Select your role</option>
+                    <option value="user">User</option>
+                    <option value="trainer">Trainer</option>
+                    <option value="admin">Admin</option>
+                </select><br>
+
+                <button type="submit">Login</button>
+
+                <p id="loginMessage"></p>
+
+                <p>
+                    <a href="#" id="showSignup">
+                        Don't have an account? Sign up here
+                    </a>
+                </p>
+
+            </form>
+
+
+            <!-- SIGN UP FORM -->
+
+            <form id="signupForm" style="display: none;">
+
+                <h2>Create an Account</h2>
+
+                <label for="signupid">User ID</label>
+                <input type="text" id="signupid" placeholder="Create your ID"><br>
+
+                <label for="signuppassword">Password</label>
+                <input type="password" id="signuppassword" placeholder="Create your password"><br>
+
+                <label for="signuprole">Select Role</label>
+
+                <select id="signuprole">
+                    <option value="">Select your role</option>
+                    <option value="user">User</option>
+                    <option value="trainer">Trainer</option>
+                    <option value="admin">Admin</option>
+                </select><br>
+
+                <button type="submit">Sign Up</button>
+
+                <p id="signupMessage"></p>
+
+                <p>
+                    <a href="#" id="showLogin">
+                        Already have an account? Login here
+                    </a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    
+
+<!-- DASHBOARD -->
+
+<div class="dashboard" id="dashboard" style="display: none;">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>GYM SYSTEM</h2>
+
+        <ul>
+            <li id="dashboardMenu">Dashboard</li>
+            <li id="profileMenu">Profile</li>
+            <li id="workoutMenu">Workout</li>
+            <li id="attendanceMenu">Attendance</li>
+            <li id="membershipMenu">Membership</li>
+        </ul>
+
+        <button id="logoutButton">Logout</button>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-main">
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboardSection">
+
+            <div class="dashboard-header">
+
+                <h1 id="dashboardTitle"></h1>
+
+                <p id="welcomeMessage"></p>
+
+            </div>
+
+
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+                    <h3>Membership</h3>
+                    <p>Active</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Attendance</h3>
+                    <p>0 Days</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Workout</h3>
+                    <p>View Plan</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Trainer</h3>
+                    <p>Not Assigned</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE SECTION -->
+
+        <div id="profileSection" style="display: none;">
+
+            <h1>My Profile</h1>
+
+            <p><strong>ID:</strong> <span id="profileId"></span></p>
+            <p><strong>Role:</strong> <span id="profileRole"></span></p>
+            <p><strong>membership:</strong>active</p>
+            <p><strong>trainer:</strong>Not Assigned</p>
+
+        </div>
+
+
+        <!-- WORKOUT SECTION -->
+
+        <div id="workoutSection" style="display: none;">
+
+            <h1>Workout</h1>
+
+            <p>Your workout plan will appear here.</p>
+            <div class="workout-card">
+                <h2>Workout Plan</h2>
+                <ul>
+                    <li>Monday: Chest and Triceps</li>
+                    <li>Tuesday: Back and Biceps</li>
+                    <li>Wednesday: Rest Day</li>
+                    <li>Thursday: Shoulders and Abs</li>
+                    <li>Friday: Legs</li>
+                    <li>Saturday: Cardio</li>
+                    <li>Sunday: Rest Day</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <!-- ATTENDANCE SECTION -->
+
+        <div id="attendanceSection" style="display: none;">
+
+            <h1>Attendance</h1>
+
+            <p>Track your gym attendance here.</p>
+            <div class="attendance-card">
+                <h2>Attendance Record</h2>
+                <p>0 Days</p>
+
+            </div>
+            
+                <div class="attendance card">
+                    <h2>this month</h2>
+                    <p>0 Days</p>
+
+
+                </div>
+                <div class="attendance card">
+                    <h2>Status</h2>
+                    <p>Not checked in</p>
+
+                </div>
+           
+
+        </div>
+
+
+        <!-- MEMBERSHIP SECTION -->
+
+       <div id="membershipSection" style="display: none;">
+
+    <h1>Membership Details</h1>
+
+    <div class="membership-card">
+
+        <h3>Membership Status</h3>
+        <p>Active</p>
+
+    </div>
+
+    <div class="membership-card">
+
+        <h3>Membership Plan</h3>
+        <p>Monthly Plan</p>
+
+    </div>
+
+    <div class="membership-card">
+
+        <h3>Expiry Date</h3>
+        <p>Not Set</p>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

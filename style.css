@@ -1,0 +1,309 @@
+/* ================= GENERAL ================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: lightgray;
+}
+
+
+/* ================= LOGIN PAGE ================= */
+
+.login-container {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    width: 350px;
+    padding: 30px;
+
+    background-color: white;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+    box-sizing: border-box;
+}
+
+.login-box h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.login-box label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.login-box input,
+.login-box select {
+    width: 100%;
+    padding: 10px;
+
+    margin-bottom: 15px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+    box-sizing: border-box;
+
+    transition: 0.3s;
+}
+
+.login-box input:focus,
+.login-box select:focus {
+    outline: none;
+    border-color: #007BFF;
+
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.login-box button {
+    width: 100%;
+    padding: 10px;
+
+    background-color: #007BFF;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login-box button:hover {
+    background-color: #0056b3;
+}
+
+
+/* LOGIN MESSAGE */
+
+#loginMessage {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    color: red;
+    font-size: 14px;
+}
+
+
+/* ================= DASHBOARD ================= */
+
+.dashboard {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+
+    background-color: #f5f6fa;
+}
+
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 230px;
+    min-height: 100vh;
+
+    background-color: #1e293b;
+
+    padding: 25px 15px;
+
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    color: white;
+    text-align: center;
+
+    margin-top: 0;
+    margin-bottom: 35px;
+}
+
+.sidebar ul {
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    color: white;
+
+    padding: 14px 15px;
+
+    margin-bottom: 8px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.sidebar li:hover {
+    background-color: #334155;
+}
+
+
+/* ================= LOGOUT ================= */
+
+.sidebar button {
+    width: 100%;
+
+    padding: 11px;
+
+    margin-top: 30px;
+
+    background-color: #007BFF;
+
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.sidebar button:hover {
+    background-color: #0056b3;
+}
+
+
+/* ================= MAIN CONTENT ================= */
+
+.dashboard-main {
+    flex: 1;
+
+    padding: 35px;
+
+    box-sizing: border-box;
+}
+
+
+/* ================= HEADER ================= */
+
+.dashboard-header {
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    font-size: 18px;
+}
+
+
+/* ================= DASHBOARD CARDS ================= */
+
+.dashboard-cards {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+.dashboard-card {
+    background-color: white;
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    font-size: 18px;
+}
+
+
+/* ================= OTHER SECTIONS ================= */
+
+#profileSection,
+#workoutSection,
+#attendanceSection,
+#membershipSection {
+    background-color: white;
+
+    padding: 30px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+#profileSection h1,
+#workoutSection h1,
+#attendanceSection h1,
+#membershipSection h1 {
+    margin-top: 0;
+}
+/* ================= WORKOUT CARDS ================= */
+
+.workout-card {
+    background-color: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.workout-card h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+
+/* ================= ATTENDANCE CARDS ================= */
+
+.attendance-card {
+    display: inline-block;
+    width: 30%;
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    margin-right: 1%;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.attendance-card h3 {
+    margin-top: 0;
+}
+
+
+/* ================= MEMBERSHIP CARDS ================= */
+
+.membership-card {
+    background-color: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.membership-card h3 {
+    margin-top: 0;
+}
