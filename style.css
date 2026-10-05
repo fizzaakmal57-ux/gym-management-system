@@ -1,309 +1,876 @@
-/* ================= GENERAL ================= */
+/* =========================================================
+   GENERAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    height: auto;
+    overflow: auto;
+}
 
 body {
-    margin: 0;
     font-family: Arial, sans-serif;
-    background-color: lightgray;
+    background: #111;
+    color: #fff;
 }
 
 
-/* ================= LOGIN PAGE ================= */
+/* =========================================================
+   LOGIN PAGE
+========================================================= */
 
 .login-container {
-    width: 100%;
     min-height: 100vh;
-
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.72),
+            rgba(0, 0, 0, 0.82)
+        ),
+        url("img/images.webp") center/cover no-repeat;
+    padding: 30px;
 }
 
 .login-box {
-    width: 350px;
-    padding: 30px;
+    width: 40%;
+    min-width: 360px;
+    max-width: 520px;
+    min-height: 100vh;
+    padding: 50px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: rgba(30, 30, 30, 0.96);
+    border-right: 3px solid #f28c28;
+    box-shadow: 0 0 30px rgba(242, 140, 40, 0.18);
+}
 
-    background-color: white;
-    border-radius: 15px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-
-    box-sizing: border-box;
+.gym-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 20px;
 }
 
 .login-box h1 {
     text-align: center;
-    margin-bottom: 20px;
+    color: #f28c28;
+    font-size: 28px;
+    margin-bottom: 12px;
 }
 
 .login-box h2 {
     text-align: center;
-    margin-bottom: 20px;
-    color: #666;
-}
-
-.login-box label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+    color: #fff;
+    margin-bottom: 25px;
 }
 
 .login-box input,
-.login-box select {
+.users-card input,
+.workout-card input,
+.attendance-card input,
+.attendance-card select,
+.workout-card select {
     width: 100%;
-    padding: 10px;
-
+    padding: 13px 15px;
     margin-bottom: 15px;
-
-    border: 1px solid #ccc;
-    border-radius: 5px;
-
-    box-sizing: border-box;
-
-    transition: 0.3s;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #222;
+    color: #fff;
+    outline: none;
+    font-size: 14px;
 }
 
 .login-box input:focus,
-.login-box select:focus {
-    outline: none;
-    border-color: #007BFF;
-
-    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+.users-card input:focus,
+.workout-card input:focus,
+.attendance-card input:focus,
+.attendance-card select:focus,
+.workout-card select:focus {
+    border-color: #f28c28;
+    box-shadow: 0 0 0 2px rgba(242, 140, 40, 0.12);
 }
 
-.login-box button {
+.login-box button,
+.users-card button,
+.workout-card button,
+.attendance-card button {
     width: 100%;
-    padding: 10px;
-
-    background-color: #007BFF;
-    color: white;
-
+    padding: 13px 15px;
     border: none;
-    border-radius: 5px;
-
+    border-radius: 8px;
+    background: #f28c28;
+    color: #111;
+    font-size: 15px;
+    font-weight: 700;
     cursor: pointer;
-    font-size: 16px;
+    transition: 0.2s ease;
 }
 
-.login-box button:hover {
-    background-color: #0056b3;
+.login-box button:hover,
+.users-card button:hover,
+.workout-card button:hover,
+.attendance-card button:hover {
+    background: #ffad55;
+    transform: translateY(-1px);
 }
 
+.login-box a {
+    color: #f28c28;
+    text-decoration: none;
+}
 
-/* LOGIN MESSAGE */
+.login-box a:hover {
+    text-decoration: underline;
+}
 
-#loginMessage {
+#loginMessage,
+#forgotMessage,
+#adminRegisterMessage,
+#trainerWorkoutMessage,
+#attendanceMessage {
+    margin-top: 12px;
     text-align: center;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    color: red;
     font-size: 14px;
 }
 
 
-/* ================= DASHBOARD ================= */
+/* =========================================================
+   ROLE BUTTONS
+========================================================= */
+
+.role-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.role-buttons button {
+    flex: 1;
+    margin: 0;
+    background: #292929;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.role-buttons button:hover,
+.role-buttons button.active,
+.role-buttons button.selected {
+    background: #f28c28;
+    color: #111;
+    border-color: #f28c28;
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+#dashboard {
+    min-height: 100vh;
+    height: 100vh;
+    display: flex;
+}
 
 .dashboard {
     width: 100%;
-    min-height: 100vh;
-
-    display: flex;
-
-    background-color: #f5f6fa;
 }
 
 
-/* ================= SIDEBAR ================= */
+/* =========================================================
+   SIDEBAR
+========================================================= */
 
 .sidebar {
-    width: 230px;
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
     min-height: 100vh;
-
-    background-color: #1e293b;
-
-    padding: 25px 15px;
-
-    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    background: #222;
+    padding: 25px 18px;
+    border-right: 1px solid #333;
+    display: flex;
+    flex-direction: column;
 }
 
 .sidebar h2 {
-    color: white;
+    color: #f28c28;
     text-align: center;
-
-    margin-top: 0;
     margin-bottom: 35px;
+    letter-spacing: 1px;
 }
 
 .sidebar ul {
     list-style: none;
-
-    padding: 0;
-    margin: 0;
 }
 
 .sidebar li {
-    color: white;
-
-    padding: 14px 15px;
-
+    padding: 13px 15px;
     margin-bottom: 8px;
-
-    border-radius: 6px;
-
+    border-radius: 7px;
     cursor: pointer;
+    color: #ddd;
+    transition: 0.2s ease;
 }
 
-.sidebar li:hover {
-    background-color: #334155;
+.sidebar li:hover,
+.sidebar li.active {
+    background: #f28c28;
+    color: #111;
+    font-weight: 700;
 }
 
-
-/* ================= LOGOUT ================= */
-
-.sidebar button {
-    width: 100%;
-
-    padding: 11px;
-
-    margin-top: 30px;
-
-    background-color: #007BFF;
-
-    color: white;
-
-    border: none;
-    border-radius: 6px;
-
+#logoutButton {
+    margin-top: auto;
+    padding: 12px;
+    border: 1px solid #f28c28;
+    border-radius: 8px;
+    background: transparent;
+    color: #f28c28;
+    font-weight: 700;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
-.sidebar button:hover {
-    background-color: #0056b3;
+#logoutButton:hover {
+    background: #f28c28;
+    color: #111;
 }
 
 
-/* ================= MAIN CONTENT ================= */
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
 
 .dashboard-main {
     flex: 1;
+    min-width: 0;
+    height: 100vh;
+    padding: 30px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #111;
+}
 
-    padding: 35px;
+.dashboard-main section {
+    width: 100%;
+}
 
-    box-sizing: border-box;
+.dashboard-main h1 {
+    color: #f28c28;
+    margin-bottom: 10px;
+}
+
+.dashboard-main h2 {
+    margin-bottom: 12px;
+}
+
+.dashboard-main h3 {
+    margin-bottom: 8px;
 }
 
 
-/* ================= HEADER ================= */
+/* =========================================================
+   DASHBOARD HEADER
+========================================================= */
 
 .dashboard-header {
     margin-bottom: 30px;
 }
 
 .dashboard-header h1 {
-    margin-top: 0;
-    margin-bottom: 8px;
+    font-size: 30px;
 }
 
 .dashboard-header p {
-    font-size: 18px;
+    color: #aaa;
 }
 
 
-/* ================= DASHBOARD CARDS ================= */
+/* =========================================================
+   DASHBOARD CARDS
+========================================================= */
 
 .dashboard-cards {
     display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
 .dashboard-card {
-    background-color: white;
-
     padding: 25px;
+    min-height: 150px;
+    border: 1px solid #333;
+    border-radius: 12px;
+    background: #1d1d1d;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+    transition: 0.2s ease;
+}
 
-    border-radius: 10px;
-
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+.dashboard-card:hover {
+    border-color: #f28c28;
+    transform: translateY(-2px);
 }
 
 .dashboard-card h3 {
-    margin-top: 0;
-    margin-bottom: 10px;
+    color: #f28c28;
+    font-size: 20px;
 }
 
 .dashboard-card p {
-    font-size: 18px;
+    color: #aaa;
+    line-height: 1.6;
 }
 
 
-/* ================= OTHER SECTIONS ================= */
+/* =========================================================
+   PROFILE
+========================================================= */
 
-#profileSection,
-#workoutSection,
-#attendanceSection,
-#membershipSection {
-    background-color: white;
-
-    padding: 30px;
-
-    border-radius: 10px;
-
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+.profile-card {
+    background: #1d1d1d;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 700px;
+    margin-top: 25px;
 }
 
-#profileSection h1,
-#workoutSection h1,
-#attendanceSection h1,
-#membershipSection h1 {
-    margin-top: 0;
+.profile-card p {
+    padding: 13px 0;
+    border-bottom: 1px solid #333;
+    color: #ddd;
 }
-/* ================= WORKOUT CARDS ================= */
 
+.profile-card p:last-child {
+    border-bottom: none;
+}
+
+.profile-card strong {
+    color: #f28c28;
+}
+
+
+/* =========================================================
+   GENERAL CARDS
+========================================================= */
+
+.trainer-card,
+.users-card,
 .workout-card {
-    background-color: white;
-    padding: 20px;
-    margin-top: 15px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    background: #1d1d1d;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 20px;
 }
 
-.workout-card h3 {
-    margin-top: 0;
+.trainer-card h2,
+.users-card h2,
+.workout-card h2 {
+    color: #f28c28;
+}
+
+.trainer-card p,
+.users-card p,
+.workout-card p {
+    color: #aaa;
+}
+
+
+/* =========================================================
+   TRAINER LIST
+========================================================= */
+
+.trainer-item {
+    padding: 18px;
+    margin-top: 15px;
+    background: #242424;
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+.trainer-item h3 {
+    color: #f28c28;
+}
+
+.trainer-item p {
+    margin: 7px 0;
+}
+
+.trainer-item button {
+    margin-top: 10px;
+}
+
+
+/* =========================================================
+   TRAINER REQUESTS
+========================================================= */
+
+.request-item {
+    padding: 18px;
+    margin-top: 15px;
+    background: #242424;
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+.request-item h3 {
+    color: #f28c28;
+}
+
+.request-item button {
+    width: auto;
+    min-width: 120px;
+    margin-top: 10px;
+    margin-right: 8px;
+}
+
+.request-item button:last-child {
+    background: #444;
+    color: #fff;
+}
+
+
+/* =========================================================
+   MY MEMBERS
+========================================================= */
+
+.member-item {
+    padding: 18px;
+    margin-top: 15px;
+    background: #242424;
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+.member-item h3 {
+    color: #f28c28;
+}
+
+.member-item button {
+    margin-top: 12px;
+}
+
+
+/* =========================================================
+   WORKOUT FORM
+========================================================= */
+
+#workoutFormContainer {
+    max-width: 700px;
+}
+
+#workoutForm {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.workout-field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.workout-field label {
+    display: block;
+    color: #f28c28;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.workout-field input,
+.workout-field select {
+    margin-bottom: 0;
+}
+
+#workoutForm button {
+    margin-top: 5px;
+}
+
+.back-workout-button {
+    width: 100%;
+    padding: 11px 15px;
+    margin-bottom: 18px;
+    border: none;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.back-workout-button:hover {
+    background: #f28c28;
+    color: #111;
+}
+
+
+/* =========================================================
+   WORKOUT DISPLAY
+========================================================= */
+
+.workout-item {
+    padding: 18px;
+    margin-top: 15px;
+    background: #242424;
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+.workout-item h3 {
+    color: #f28c28;
+    margin-bottom: 10px;
+}
+
+.workout-item p {
+    margin: 7px 0;
+}
+
+
+/* =========================================================
+   MANAGE USERS
+========================================================= */
+
+.users-card {
+    max-width: 800px;
+}
+
+.users-card h3 {
+    color: #f28c28;
+    margin-top: 20px;
+}
+
+#trainerDetails {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#trainerDetails input {
+    display: block;
+}
+
+
+/* =========================================================
+   REGISTERED USERS / TRAINERS
+========================================================= */
+
+#registeredUsersSection,
+#registeredTrainersSection {
+    width: 100%;
+}
+
+#registeredUsersSection > button,
+#registeredTrainersSection > button {
+    width: auto;
+    padding: 11px 18px;
+    margin-bottom: 20px;
+    border: 1px solid #f28c28;
+    border-radius: 8px;
+    background: #222;
+    color: #f28c28;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#registeredUsersSection > button:hover,
+#registeredTrainersSection > button:hover {
+    background: #f28c28;
+    color: #111;
+}
+
+.registered-user-card,
+.registered-trainer-card {
+    padding: 18px;
+    margin-top: 15px;
+    background: #242424;
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+.registered-user-card h3,
+.registered-trainer-card h3 {
+    color: #f28c28;
+    margin-bottom: 10px;
+}
+
+.registered-user-card p,
+.registered-trainer-card p {
+    margin: 7px 0;
+    color: #ddd;
+}
+
+
+/* =========================================================
+   DELETE BUTTON
+========================================================= */
+
+.delete-user-button,
+.delete-trainer-button {
+    width: auto !important;
+    min-width: 100px;
+    margin-top: 12px;
+    background: #9b2c2c !important;
+    color: #fff !important;
+}
+
+.delete-user-button:hover,
+.delete-trainer-button:hover {
+    background: #c0392b !important;
+}
+
+
+/* =========================================================
+   ATTENDANCE
+========================================================= */
+
+.attendance-panel {
+    width: 100%;
+}
+
+.attendance-card {
+    background: #1d1d1d;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 20px;
+    max-width: 900px;
+}
+
+.attendance-main-card {
+    max-width: 100%;
+}
+
+.attendance-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.attendance-heading h2 {
+    color: #f28c28;
+    margin-bottom: 7px;
+}
+
+.attendance-heading p {
+    color: #aaa;
+}
+
+.attendance-field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.attendance-field label {
+    color: #f28c28;
+    font-weight: 700;
     margin-bottom: 8px;
 }
 
+.attendance-field input,
+.attendance-field select {
+    width: 100%;
+    margin-bottom: 0;
+}
 
-/* ================= ATTENDANCE CARDS ================= */
+.attendance-list {
+    width: 100%;
+}
 
-.attendance-card {
-    display: inline-block;
-    width: 30%;
-    background-color: white;
-    padding: 20px;
-    margin-top: 20px;
-    margin-right: 1%;
+.attendance-record {
+    padding: 18px;
+    margin-top: 15px;
+    background: #242424;
+    border: 1px solid #333;
     border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-    box-sizing: border-box;
 }
 
-.attendance-card h3 {
-    margin-top: 0;
+.attendance-record h3 {
+    color: #f28c28;
+    margin-bottom: 10px;
+}
+
+.attendance-record p {
+    color: #ddd;
+    margin: 7px 0;
+}
+
+.attendance-status {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-top: 5px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.attendance-present {
+    background: rgba(46, 204, 113, 0.16);
+    color: #5ee28d;
+    border: 1px solid #2ecc71;
+}
+
+.attendance-absent {
+    background: rgba(231, 76, 60, 0.16);
+    color: #ff7668;
+    border: 1px solid #e74c3c;
+}
+
+.delete-attendance-button {
+    width: auto !important;
+    margin-top: 12px;
+    padding: 9px 14px !important;
+    background: #9b2c2c !important;
+    color: #fff !important;
+}
+
+.delete-attendance-button:hover {
+    background: #c0392b !important;
 }
 
 
-/* ================= MEMBERSHIP CARDS ================= */
+/* =========================================================
+   EMPTY MESSAGES
+========================================================= */
 
-.membership-card {
-    background-color: white;
+.empty-message {
     padding: 20px;
     margin-top: 15px;
+    text-align: center;
+    background: #242424;
+    border: 1px dashed #444;
     border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    color: #999;
 }
 
-.membership-card h3 {
-    margin-top: 0;
+
+/* =========================================================
+   SCROLLING
+========================================================= */
+
+.dashboard-main::-webkit-scrollbar {
+    width: 8px;
 }
+
+.dashboard-main::-webkit-scrollbar-track {
+    background: #111;
+}
+
+.dashboard-main::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+}
+
+.dashboard-main::-webkit-scrollbar-thumb:hover {
+    background: #f28c28;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .login-box {
+        width: 100%;
+        min-width: 0;
+        max-width: 600px;
+    }
+
+    #dashboard {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .login-container {
+        padding: 15px;
+    }
+
+    .login-box {
+        padding: 35px 22px;
+    }
+
+    #dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        min-height: auto;
+        position: relative;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar li {
+        margin-bottom: 0;
+        flex: 1 1 45%;
+    }
+
+    #logoutButton {
+        margin-top: 15px;
+    }
+
+    .dashboard-main {
+        height: auto;
+        min-height: calc(100vh - 300px);
+        padding: 20px;
+        overflow: visible;
+    }
+
+    .role-buttons {
+        flex-direction: column;
+    }
+
+    .attendance-card,
+    .trainer-card,
+    .users-card,
+    .workout-card {
+        padding: 18px;
+    }
+
+}
+

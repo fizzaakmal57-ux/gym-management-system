@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Gym Management System</title>
 
     <link rel="stylesheet" href="style.css">
@@ -10,254 +12,856 @@
 
 <body>
 
-    <!-- LOGIN PAGE -->
+    <!-- =====================================================
+                         LOGIN PAGE
+    ====================================================== -->
 
-    <div class="login-container">
+    <div class="login-container" id="loginContainer">
 
         <div class="login-box">
 
-            <h1>Gym Management System</h1>
-            <h2>Login to your account</h2>
+            <img src="img/img.webp" alt="Gym Logo" class="gym-logo">
 
-            <!-- LOGIN FORM -->
+            <h1>Gym Management System</h1>
+
+            <h2>Login</h2>
 
             <form id="loginForm">
 
-                <label for="userId">User ID</label>
-                <input type="text" id="userId" placeholder="Enter your ID"><br>
+                <input
+                    type="text"
+                    id="userId"
+                    placeholder="Enter User ID"
+                    required
+                >
 
-                <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Enter your password"><br>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter Password"
+                    required
+                >
 
-                <label for="role">Select Role</label>
+                <!-- ROLE BUTTONS -->
 
-                <select id="role">
-                    <option value="">Select your role</option>
-                    <option value="user">User</option>
-                    <option value="trainer">Trainer</option>
-                    <option value="admin">Admin</option>
-                </select><br>
+                <div class="role-buttons">
 
-                <button type="submit">Login</button>
+                    <button
+                        type="button"
+                        class="role-btn"
+                        data-role="admin"
+                    >
+                        Admin
+                    </button>
+
+                    <button
+                        type="button"
+                        class="role-btn"
+                        data-role="user"
+                    >
+                        User
+                    </button>
+
+                    <button
+                        type="button"
+                        class="role-btn"
+                        data-role="trainer"
+                    >
+                        Trainer
+                    </button>
+
+                </div>
+
+                <button type="submit">
+                    Login
+                </button>
 
                 <p id="loginMessage"></p>
 
-                <p>
-                    <a href="#" id="showSignup">
-                        Don't have an account? Sign up here
-                    </a>
-                </p>
+            </form>
+
+            <p>
+                <a href="#" id="forgotPasswordLink">
+                    Forgot Password?
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                       FORGOT PASSWORD
+    ====================================================== -->
+
+    <div
+        class="login-container"
+        id="forgotContainer"
+        style="display: none;"
+    >
+
+        <div class="login-box">
+
+            <h1>Forgot Password</h1>
+
+            <h2>Reset Password</h2>
+
+            <form id="forgotForm">
+
+                <input
+                    type="text"
+                    id="forgotUserId"
+                    placeholder="Enter User ID"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="forgotEmail"
+                    placeholder="Enter Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="newPassword"
+                    placeholder="Enter New Password"
+                    required
+                >
+
+                <button type="submit">
+                    Reset Password
+                </button>
+
+                <p id="forgotMessage"></p>
 
             </form>
 
-
-            <!-- SIGN UP FORM -->
-
-            <form id="signupForm" style="display: none;">
-
-                <h2>Create an Account</h2>
-
-                <label for="signupid">User ID</label>
-                <input type="text" id="signupid" placeholder="Create your ID"><br>
-
-                <label for="signuppassword">Password</label>
-                <input type="password" id="signuppassword" placeholder="Create your password"><br>
-
-                <label for="signuprole">Select Role</label>
-
-                <select id="signuprole">
-                    <option value="">Select your role</option>
-                    <option value="user">User</option>
-                    <option value="trainer">Trainer</option>
-                    <option value="admin">Admin</option>
-                </select><br>
-
-                <button type="submit">Sign Up</button>
-
-                <p id="signupMessage"></p>
-
-                <p>
-                    <a href="#" id="showLogin">
-                        Already have an account? Login here
-                    </a>
-                </p>
-
-            </form>
+            <p>
+                <a href="#" id="backToLogin">
+                    Back to Login
+                </a>
+            </p>
 
         </div>
 
     </div>
 
 
-    
+    <!-- =====================================================
+                         DASHBOARD
+    ====================================================== -->
 
-<!-- DASHBOARD -->
+    <div
+        class="dashboard"
+        id="dashboard"
+        style="display: none;"
+    >
 
-<div class="dashboard" id="dashboard" style="display: none;">
+        <!-- =================================================
+                            SIDEBAR
+        ================================================== -->
 
-    <!-- SIDEBAR -->
-    <div class="sidebar">
+        <aside class="sidebar">
 
-        <h2>GYM SYSTEM</h2>
+            <h2>
+                GYM SYSTEM
+            </h2>
 
-        <ul>
-            <li id="dashboardMenu">Dashboard</li>
-            <li id="profileMenu">Profile</li>
-            <li id="workoutMenu">Workout</li>
-            <li id="attendanceMenu">Attendance</li>
-            <li id="membershipMenu">Membership</li>
-        </ul>
+            <ul>
 
-        <button id="logoutButton">Logout</button>
+                <li id="dashboardMenu">
+                    Dashboard
+                </li>
+
+                <li id="profileMenu">
+                    Profile
+                </li>
+
+                <li id="workoutMenu">
+                    Workout
+                </li>
+
+                <li id="attendanceMenu">
+                    Attendance
+                </li>
+
+                <li id="membershipMenu">
+                    Membership
+                </li>
+
+                <li id="trainerMenu">
+                    Trainer
+                </li>
+
+                <li id="usersMenu">
+                    Manage Users
+                </li>
+
+            </ul>
+
+            <button id="logoutButton">
+                Logout
+            </button>
+
+        </aside>
+
+
+        <!-- =================================================
+                         MAIN CONTENT
+        ================================================== -->
+
+        <main class="dashboard-main">
+
+
+            <!-- =============================================
+                         DASHBOARD SECTION
+            ============================================== -->
+
+            <section id="dashboardSection">
+
+                <div class="dashboard-header">
+
+                    <h1 id="dashboardTitle">
+                        DASHBOARD
+                    </h1>
+
+                    <p id="welcomeMessage">
+                        Welcome to Gym Management System
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-cards">
+
+                    <div class="dashboard-card">
+
+                        <h3>
+                            Gym Management
+                        </h3>
+
+                        <p>
+                            Manage your gym activities easily.
+                        </p>
+
+                    </div>
+
+
+                    <div class="dashboard-card">
+
+                        <h3>
+                            Members
+                        </h3>
+
+                        <p>
+                            Manage gym members and trainers.
+                        </p>
+
+                    </div>
+
+
+                    <div class="dashboard-card">
+
+                        <h3>
+                            Workout
+                        </h3>
+
+                        <p>
+                            Manage workout plans.
+                        </p>
+
+                    </div>
+
+
+                    <div class="dashboard-card">
+
+                        <h3>
+                            Attendance
+                        </h3>
+
+                        <p>
+                            Track gym attendance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                           PROFILE SECTION
+            ============================================== -->
+
+            <section
+                id="profileSection"
+                style="display: none;"
+            >
+
+                <h1>
+                    My Profile
+                </h1>
+
+                <div class="profile-card">
+
+                    <p>
+                        <strong>ID:</strong>
+                        <span id="profileId"></span>
+                    </p>
+
+                    <p>
+                        <strong>First Name:</strong>
+                        <span id="profileFirstName"></span>
+                    </p>
+
+                    <p>
+                        <strong>Last Name:</strong>
+                        <span id="profileLastName"></span>
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        <span id="profileEmail"></span>
+                    </p>
+
+                    <p>
+                        <strong>Role:</strong>
+                        <span id="profileRole"></span>
+                    </p>
+
+                    <p>
+                        <strong>Trainer:</strong>
+
+                        <span id="profileTrainer">
+                            Not Assigned
+                        </span>
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                         WORKOUT SECTION
+            ============================================== -->
+
+            <section
+                id="workoutSection"
+                style="display: none;"
+            >
+
+                <h1>
+                    Workout
+                </h1>
+
+                <div
+                    id="userWorkoutList"
+                    class="workout-card"
+                >
+
+                    <h2>
+                        My Workout Plan
+                    </h2>
+
+                    <p>
+                        Your workout plan will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                       ATTENDANCE SECTION
+            ============================================== -->
+
+            <section
+                id="attendanceSection"
+                style="display: none;"
+            >
+
+                <h1>
+                    Attendance
+                </h1>
+
+                <div class="attendance-card">
+
+                    <h2>
+                        Attendance
+                    </h2>
+
+                    <p>
+                        Your attendance information will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                       MEMBERSHIP SECTION
+            ============================================== -->
+
+            <section
+                id="membershipSection"
+                style="display: none;"
+            >
+
+                <h1>
+                    Membership
+                </h1>
+
+                <div class="membership-card">
+
+                    <h3>
+                        Membership Details
+                    </h3>
+
+                    <p>
+                        Your membership information will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                         TRAINER SECTION
+            ============================================== -->
+
+            <section
+                id="trainerSection"
+                style="display: none;"
+            >
+
+                <h1>
+                    Trainer
+                </h1>
+
+
+                <!-- =========================================
+                         AVAILABLE TRAINERS
+                ========================================== -->
+
+                <div
+                    id="availableTrainers"
+                    style="display: none;"
+                >
+
+                    <h2>
+                        Available Trainers
+                    </h2>
+
+                    <p id="trainerMessage"></p>
+
+                    <div id="trainerList"></div>
+
+                </div>
+
+
+                <!-- =========================================
+                         TRAINER REQUESTS
+                ========================================== -->
+
+                <div
+                    id="trainerRequests"
+                    style="display: none;"
+                >
+
+                    <h2>
+                        Trainer Requests
+                    </h2>
+
+                    <div id="requestList"></div>
+
+                </div>
+
+
+                <!-- =========================================
+                           MY MEMBERS
+                ========================================== -->
+
+                <div
+                    id="myMembers"
+                    style="display: none;"
+                >
+
+                    <h2>
+                        My Members
+                    </h2>
+
+                    <div id="memberList"></div>
+
+                </div>
+
+
+                <!-- =========================================
+                         WORKOUT FORM
+                ========================================== -->
+
+                <div
+                    id="workoutFormContainer"
+                    style="display: none;"
+                    class="workout-card"
+                >
+
+                    <h2>
+                        Create Workout Plan
+                    </h2>
+
+                    <form id="workoutForm">
+
+
+                        <!-- MEMBER -->
+
+                        <div class="workout-field">
+
+                            <label for="workoutMember">
+                                Select Member
+                            </label>
+
+                            <select
+                                id="workoutMember"
+                                required
+                            >
+
+                                <option value="">
+                                    Select User
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- DAY -->
+
+                        <div class="workout-field">
+
+                            <label for="workoutDay">
+                                Workout Day
+                            </label>
+
+                            <input
+                                type="text"
+                                id="workoutDay"
+                                placeholder="Example: Monday"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- EXERCISE -->
+
+                        <div class="workout-field">
+
+                            <label for="exerciseName">
+                                Exercise Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="exerciseName"
+                                placeholder="Example: Bench Press"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- SETS -->
+
+                        <div class="workout-field">
+
+                            <label for="sets">
+                                Sets
+                            </label>
+
+                            <input
+                                type="number"
+                                id="sets"
+                                placeholder="Example: 3"
+                                min="1"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- REPS -->
+
+                        <div class="workout-field">
+
+                            <label for="reps">
+                                Reps
+                            </label>
+
+                            <input
+                                type="number"
+                                id="reps"
+                                placeholder="Example: 12"
+                                min="1"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button type="submit">
+                            Save Workout
+                        </button>
+
+                        <p id="trainerWorkoutMessage"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                         MANAGE USERS SECTION
+            ============================================== -->
+
+            <section
+                id="usersSection"
+                style="display: none;"
+            >
+
+                <h1>
+                    Manage Users
+                </h1>
+
+
+                <!-- =========================================
+                         REGISTER NEW USER / TRAINER
+                ========================================== -->
+
+                <div class="users-card">
+
+                    <h2>
+                        Register New Member
+                    </h2>
+
+                    <form id="adminRegisterForm">
+
+                        <input
+                            type="text"
+                            id="adminFirstName"
+                            placeholder="First Name"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            id="adminLastName"
+                            placeholder="Last Name"
+                            required
+                        >
+
+                        <input
+                            type="email"
+                            id="adminEmail"
+                            placeholder="Email"
+                            required
+                        >
+
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            placeholder="Password"
+                            required
+                        >
+
+
+                        <h3>
+                            Select Role
+                        </h3>
+
+                        <div class="role-buttons">
+
+                            <button
+                                type="button"
+                                class="admin-role-btn"
+                                data-role="user"
+                            >
+                                User
+                            </button>
+
+                            <button
+                                type="button"
+                                class="admin-role-btn"
+                                data-role="trainer"
+                            >
+                                Trainer
+                            </button>
+
+                        </div>
+
+
+                        <!-- TRAINER DETAILS -->
+
+                        <div
+                            id="trainerDetails"
+                            style="display: none;"
+                        >
+
+                            <input
+                                type="text"
+                                id="specialization"
+                                placeholder="Trainer Specialization"
+                            >
+
+                            <input
+                                type="text"
+                                id="experience"
+                                placeholder="Experience"
+                            >
+
+                        </div>
+
+
+                        <button type="submit">
+                            Register
+                        </button>
+
+                        <p id="adminRegisterMessage"></p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- =========================================
+                         REGISTERED MEMBERS BUTTONS
+                ========================================== -->
+
+                <div class="users-card">
+
+                    <h2>
+                        Registered Members
+                    </h2>
+
+                    <p>
+                        Select what you want to view.
+                    </p>
+
+                    <div class="role-buttons">
+
+                        <button
+                            type="button"
+                            id="registeredUsersButton"
+                        >
+                            Registered Users
+                        </button>
+
+                        <button
+                            type="button"
+                            id="registeredTrainersButton"
+                        >
+                            Registered Trainers
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                     REGISTERED USERS SECTION
+            ============================================== -->
+
+            <section
+                id="registeredUsersSection"
+                style="display: none;"
+            >
+
+                <button
+                    type="button"
+                    id="backToManageUsersFromUsers"
+                >
+                    Back to Manage Users
+                </button>
+
+
+                <h1>
+                    Registered Users
+                </h1>
+
+
+                <div
+                    id="registeredUsersList"
+                    class="users-card"
+                >
+
+                    <p>
+                        No registered users found.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                    REGISTERED TRAINERS SECTION
+            ============================================== -->
+
+            <section
+                id="registeredTrainersSection"
+                style="display: none;"
+            >
+
+                <button
+                    type="button"
+                    id="backToManageUsersFromTrainers"
+                >
+                    Back to Manage Users
+                </button>
+
+
+                <h1>
+                    Registered Trainers
+                </h1>
+
+
+                <div
+                    id="registeredTrainersList"
+                    class="users-card"
+                >
+
+                    <p>
+                        No registered trainers found.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </main>
 
     </div>
 
 
-    <!-- MAIN CONTENT -->
-    <div class="dashboard-main">
-
-        <!-- DASHBOARD SECTION -->
-        <div id="dashboardSection">
-
-            <div class="dashboard-header">
-
-                <h1 id="dashboardTitle"></h1>
-
-                <p id="welcomeMessage"></p>
-
-            </div>
-
-
-            <div class="dashboard-cards">
-
-                <div class="dashboard-card">
-                    <h3>Membership</h3>
-                    <p>Active</p>
-                </div>
-
-                <div class="dashboard-card">
-                    <h3>Attendance</h3>
-                    <p>0 Days</p>
-                </div>
-
-                <div class="dashboard-card">
-                    <h3>Workout</h3>
-                    <p>View Plan</p>
-                </div>
-
-                <div class="dashboard-card">
-                    <h3>Trainer</h3>
-                    <p>Not Assigned</p>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- PROFILE SECTION -->
-
-        <div id="profileSection" style="display: none;">
-
-            <h1>My Profile</h1>
-
-            <p><strong>ID:</strong> <span id="profileId"></span></p>
-            <p><strong>Role:</strong> <span id="profileRole"></span></p>
-            <p><strong>membership:</strong>active</p>
-            <p><strong>trainer:</strong>Not Assigned</p>
-
-        </div>
-
-
-        <!-- WORKOUT SECTION -->
-
-        <div id="workoutSection" style="display: none;">
-
-            <h1>Workout</h1>
-
-            <p>Your workout plan will appear here.</p>
-            <div class="workout-card">
-                <h2>Workout Plan</h2>
-                <ul>
-                    <li>Monday: Chest and Triceps</li>
-                    <li>Tuesday: Back and Biceps</li>
-                    <li>Wednesday: Rest Day</li>
-                    <li>Thursday: Shoulders and Abs</li>
-                    <li>Friday: Legs</li>
-                    <li>Saturday: Cardio</li>
-                    <li>Sunday: Rest Day</li>
-                </ul>
-
-            </div>
-
-        </div>
-
-
-        <!-- ATTENDANCE SECTION -->
-
-        <div id="attendanceSection" style="display: none;">
-
-            <h1>Attendance</h1>
-
-            <p>Track your gym attendance here.</p>
-            <div class="attendance-card">
-                <h2>Attendance Record</h2>
-                <p>0 Days</p>
-
-            </div>
-            
-                <div class="attendance card">
-                    <h2>this month</h2>
-                    <p>0 Days</p>
-
-
-                </div>
-                <div class="attendance card">
-                    <h2>Status</h2>
-                    <p>Not checked in</p>
-
-                </div>
-           
-
-        </div>
-
-
-        <!-- MEMBERSHIP SECTION -->
-
-       <div id="membershipSection" style="display: none;">
-
-    <h1>Membership Details</h1>
-
-    <div class="membership-card">
-
-        <h3>Membership Status</h3>
-        <p>Active</p>
-
-    </div>
-
-    <div class="membership-card">
-
-        <h3>Membership Plan</h3>
-        <p>Monthly Plan</p>
-
-    </div>
-
-    <div class="membership-card">
-
-        <h3>Expiry Date</h3>
-        <p>Not Set</p>
-
-    </div>
-
-</div>
-
-    </div>
-
-</div>
-
-
+    <!-- =====================================================
+                           JAVASCRIPT
+    ====================================================== -->
 
     <script src="script.js"></script>
 
 </body>
+
 </html>
